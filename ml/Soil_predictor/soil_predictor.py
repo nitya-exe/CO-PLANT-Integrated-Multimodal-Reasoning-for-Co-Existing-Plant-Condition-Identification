@@ -80,14 +80,14 @@ def soil_report(profile, *, npk_confirmed=True, include_shap=True):
         if npk_confirmed:
             status = 'Low' if value < low else 'High' if value > high else 'Adequate'
         nutrients[key] = dict(value=value, status=status)
-            limits = {
+        limits = {
         'S': 10,
         'Zn': 0.6,
         'Fe': 4.5,
         'Cu': 0.2,
         'Mn': 2.0,
         'B': 0.5
-    }
+         }
 
     for key, limit in limits.items():
         value = float(profile[key])
